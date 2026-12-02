@@ -1,0 +1,28 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use bunting;
+
+pub fn bunting_verify_install() -> i64 {
+    let edges = [1, 3];
+    let input = [-1, 1, 2, 3];
+    if !(bu_bucket(edges, 1.0) == 1 && bu_bucket(edges, 3.0) == 2) { return 1; }
+    if !(bu_count(input, edges, 0) == 1 && bu_count(input, edges, 1) == 2 && bu_count(input, edges, 2) == 1) { return 2; }
+    if !(bu_count([], [], 0) == 0 && bu_count([2], [], 0) == 1) { return 3; }
+    if !(bu_count(input, [1, 1], 0) == -1 && !bu_table(input, [2, 1])) { return 4; }
+    if !(bu_count(input, edges, -2) == -1 && bu_count(input, edges, 3) == -1) { return 5; }
+    let infinity = 1.0e300 * 1.0e300;
+    if !(!bu_valid([infinity]) && bu_count([infinity, 2, infinity - infinity], [], -1) == 2) { return 6; }
+    if !(bu_count(input, edges, -1) == 0) { return 7; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn bunting_check_name(code: i64) -> str {
+    if code == 1 { return "half-open boundaries"; }
+    if code == 2 { return "partition"; }
+    if code == 3 { return "no edges"; }
+    if code == 4 { return "invalid edges rejected before rendering"; }
+    if code == 5 { return "invalid bucket"; }
+    if code == 6 { return "non-finite data"; }
+    if code == 7 { return "all inputs accounted for"; }
+    ""
+}
