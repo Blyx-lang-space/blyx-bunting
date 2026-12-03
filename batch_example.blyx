@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(bunting_batch_header());
+    println!(bunting_batch_record("1,3\t1"));
+    println!(bunting_batch_record("1,3\t3"));
+}

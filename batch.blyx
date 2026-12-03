@@ -1,0 +1,34 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use bunting;
+
+fn batch_numbers(raw: str) -> vector {
+    if raw == "[]" { return []; }
+    let parts = text_split(raw, ",");
+    let mut result = buffer_fill(args_len(parts), 0.0);
+    let mut i = 0;
+    while i < args_len(parts) {
+        let part = args_at(parts, i);
+        if !text_is_number(part) { return []; }
+        result = buffer_set(result, i, text_number(part));
+        i += 1;
+    }
+    result
+}
+
+pub fn bunting_batch_header() -> str { "edges\tx" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn bunting_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 2 { return [-1]; }
+    let raw_edges = text_trim(args_at(fields, 0));
+    let edges = batch_numbers(raw_edges);
+    if len(edges) == 0 && raw_edges != "[]" { return [1]; }
+    let raw_x = text_trim(args_at(fields, 1));
+    if !text_is_number(raw_x) { return [2]; }
+    let x = text_number(raw_x);
+    let result = bu_bucket(edges, x);
+    [0, result]
+}
