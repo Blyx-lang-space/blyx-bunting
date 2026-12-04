@@ -1,0 +1,21 @@
+use batch_file;
+use std::cli;
+use bunting;
+fn original_workflow_command() {
+    println!("<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>Support queue waits</title>");
+    println!("<main><h1>Support queue waits</h1><p>Minutes from a ticket opening to its first reply.</p>");
+    bu_table([0, 2, 5, 5, 7, 10, 18, 25], [5, 10, 20]);
+    println!("</main></html>");
+}
+
+fn main() {
+    let inputs = cli_args();
+    if args_len(inputs) > 0 && args_at(inputs, 0) == "--batch-file" {
+        if args_len(inputs) != 2 {
+            stderr_line("Usage: bunting --batch-file FILE.tsv");
+            process_exit(2);
+        }
+        process_exit(bunting_batch_file(args_at(inputs, 1)));
+    }
+    original_workflow_command();
+}
